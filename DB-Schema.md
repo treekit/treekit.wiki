@@ -1,0 +1,49 @@
+### Table: blockface
+
+| column | type |
+|--------------|-----------|
+| blockface_id | UUID |
+| who | TEXT |
+| workshop | TEXT |
+| the_geom | LINESTRING |
+| onstreet | TEXT |
+| hastrees | INT |
+| side | TEXT |
+| startx | NUMERIC |
+| starty | NUMERIC |
+| startxstreet | TEXT |
+| endx | NUMERIC |
+| endy | NUMERIC |
+| endxstreet | TEXT |
+| date_collected | DATE |
+
+* blockface_id is currently INT I need to see if a real UUID would cause any problems for existing things
+
+* LINESTRINGS are pending Liz's work
+
+* hastrees is boolean 0/1
+
+
+### Table: trees
+
+| column | type |
+|--------------|-----------|
+| blockface_id | foreign key | 
+| housenum | TEXT |
+| orderonstreet | INT |
+| dist | NUMERIC |
+| length | NUMERIC |
+| circ | NUMERIC |
+| width | NUMERIC |
+| position | TEXT |
+| fastigate | INT |
+| status | TEXT |
+| treenum | INT |
+| genus | TEXT |
+| species | TEXT |
+| speciesconfirmed | INT |
+
+
+* fastigate is boolean 0/1/null
+
+* speciesconfirmed is 0/1/2/null so not boolean

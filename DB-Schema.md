@@ -38,6 +38,9 @@
 | species | TEXT |
 | speciesconfirmed | INT |
 
+pending..
+
+| end_d | NUMERIC |
 
 * fastigate is boolean 0/1/null
 

@@ -13,7 +13,6 @@
 | survey_id | UUID |
 | blockface_id | UUID |
 | who | TEXT |
-| the_geom | LINESTRING |
 | hastrees | INT |
 | direction | INT |
 | date_collected | DATE |

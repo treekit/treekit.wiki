@@ -24,6 +24,17 @@
 * hastrees is boolean 0/1
 
 
+### Table: blockface v2
+
+| column | type |
+|--------------|-----------|
+| blockface_id | UUID |
+| who | TEXT |
+| the_geom | LINESTRING |
+| hastrees | INT |
+| date_collected | DATE |
+
+
 ### Table: trees
 
 | column | type |

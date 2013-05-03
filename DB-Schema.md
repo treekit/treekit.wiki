@@ -3,6 +3,64 @@
 | column | type |
 |--------------|-----------|
 | blockface_id | UUID |
+| the_geom | LINESTRING |
+| created_at | DATE |
+
+### Table: blockface_survey v2
+
+| column | type |
+|--------------|-----------|
+| survey_id | UUID |
+| blockface_id | UUID |
+| who | TEXT |
+| the_geom | LINESTRING |
+| hastrees | INT |
+| direction | INT |
+| date_collected | DATE |
+
+ * currently we are thinking direction will be 1 for starting at first node in linestring, -1 for walks that start at the last node in the linestring
+
+### Table: trees
+
+| column | type |
+|--------------|-----------|
+| survey_id | foreign key |
+| housenum | TEXT |
+| orderonstreet | INT |
+| dist | NUMERIC |
+| length | NUMERIC |
+| circ | NUMERIC |
+| width | NUMERIC |
+| position | TEXT |
+| fastigate | INT |
+| status | TEXT |
+| treenum | INT |
+| genus | TEXT |
+| species | TEXT |
+| speciesconfirmed | INT |
+
+
+* fastigate is boolean 0/1/null
+
+* speciesconfirmed is 0/1/2/null so not boolean
+
+
+### Table: blockface_notes
+
+| column | type |
+|--------------|-----------|
+| blockface_id | UUID |
+| the_geom | LINESTRING |
+| created_at | DATE |
+
+
+## Old schema proposal
+
+### Table: blockface
+
+| column | type |
+|--------------|-----------|
+| blockface_id | UUID |
 | who | TEXT |
 | workshop | TEXT |
 | the_geom | LINESTRING |
@@ -22,41 +80,3 @@
 * LINESTRINGS are pending Liz's work
 
 * hastrees is boolean 0/1
-
-
-### Table: blockface v2
-
-| column | type |
-|--------------|-----------|
-| blockface_id | UUID |
-| who | TEXT |
-| the_geom | LINESTRING |
-| hastrees | INT |
-| direction | INT |
-| date_collected | DATE |
-
- * currently we are thinking direction will be 1 for starting at first node in linestring, -1 for walks that start at the last node in the linestring
-
-### Table: trees
-
-| column | type |
-|--------------|-----------|
-| blockface_id | foreign key | 
-| housenum | TEXT |
-| orderonstreet | INT |
-| dist | NUMERIC |
-| length | NUMERIC |
-| circ | NUMERIC |
-| width | NUMERIC |
-| position | TEXT |
-| fastigate | INT |
-| status | TEXT |
-| treenum | INT |
-| genus | TEXT |
-| species | TEXT |
-| speciesconfirmed | INT |
-
-
-* fastigate is boolean 0/1/null
-
-* speciesconfirmed is 0/1/2/null so not boolean

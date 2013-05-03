@@ -6,7 +6,7 @@
 | the_geom | LINESTRING |
 | created_at | DATE |
 
-### Table: blockface_survey v2
+### Table: blockface_survey
 
 | column | type |
 |--------------|-----------|
@@ -49,9 +49,9 @@
 
 | column | type |
 |--------------|-----------|
-| blockface_id | UUID |
-| the_geom | LINESTRING |
-| created_at | DATE |
+| survey_id | UUID |
+| notes | TEXT |
+| date_collected | DATE |
 
 
 ## Old schema proposal

@@ -32,8 +32,10 @@
 | who | TEXT |
 | the_geom | LINESTRING |
 | hastrees | INT |
+| direction | INT |
 | date_collected | DATE |
 
+ * currently we are thinking direction will be 1 for starting at first node in linestring, -1 for walks that start at the last node in the linestring
 
 ### Table: trees
 

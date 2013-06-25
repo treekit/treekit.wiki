@@ -6,6 +6,12 @@
 | the_geom | LINESTRING |
 | created_at | DATE |
 
+##### SQL
+
+```sql
+CREATE TABLE blockface_live (blockface_id SERIAL UNIQUE)
+```
+
 ### Table: blockface_survey
 
 | column | type |

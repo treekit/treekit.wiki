@@ -21,7 +21,7 @@ CREATE TABLE blockface_live (blockface_id SERIAL UNIQUE)
 | survey_id | UUID |
 | blockface_id | foreign key |
 | who | TEXT |
-| hastrees | INT |
+| hastrees | BOOLEAN |
 | direction | INT |
 | date_collected | DATE |
 
@@ -45,15 +45,14 @@ CREATE TABLE blockface_survey_live (survey_id SERIAL UNIQUE, blockface_id INTEGE
 | circ | NUMERIC |
 | width | NUMERIC |
 | position | TEXT |
-| fastigate | INT |
+| street | TEXT |
+| fastigiate | BOOLEAN |
 | status | TEXT |
 | treenum | INT |
 | genus | TEXT |
 | species | TEXT |
 | speciesconfirmed | INT |
 | end_d | NUMERIC |
-
-* fastigate is boolean 0/1/null
 
 * speciesconfirmed is 0/1/2/null so not boolean
 

@@ -49,7 +49,7 @@ SELECT OTK_NewTree(
 
 ```sql
 SELECT OTK_NewTree( 1, 20, 50.3, true, 'ACER - MAPLE', '123', 6, 1, 'front', 'GINNALA', 1, 'alive', 'Test St.', 1, 3);
-SELECT OTK_NewTree( 1, 22, 40, false, 'TSUGA - HEMLOCK', '145', 2, 'front', 'CANADENSIS', 1, 'dead', 'Test St', 1, 2);
+SELECT OTK_NewTree( 1, 22, 40, false, 'TSUGA - HEMLOCK', '145', 2, 1, 'front', 'CANADENSIS', 1, 'dead', 'Test St', 1, 2);
 ```
 
 ### Create new Notes

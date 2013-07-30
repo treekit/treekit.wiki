@@ -59,14 +59,13 @@ SELECT OTK_NewTree( 1, 22, 40, false, 'TSUGA - HEMLOCK', '145', 2, 'front', 'CAN
 ```sql
 SELECT OTK_NewNotes(
     survey_id, 
-    notes, 
     quitreason);
 ```
 
 ##### Example
 
 ```sql
-SELECT OTK_NewNotes( 1 , '', 'ran out of time');
+SELECT OTK_NewNotes( 1 ,'ran out of time');
 ```
 
 ## A single, multi-tree, insert
@@ -86,7 +85,7 @@ SELECT
 FROM new_survey_id
 UNION ALL
 SELECT 
-  OTK_NewNotes( sid , '', 'ran out of time') 
+  OTK_NewNotes( sid , 'ran out of time') 
 FROM new_survey;
 ```
 

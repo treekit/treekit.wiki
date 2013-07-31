@@ -81,13 +81,12 @@ SELECT
 FROM new_survey_id
 UNION ALL 
 SELECT 
-  OTK_NewTree( sid, 22, 40, false, 'TSUGA - HEMLOCK', '145', 2, 'front', 'CANADENSIS', 1, 'dead', 'Test St', 1, 2) 
+  OTK_NewTree( sid, 22, 40, false, 'TSUGA - HEMLOCK', '145', 2, 1, 'front', 'CANADENSIS', 1, 'dead', 'Test St', 1, 2) 
 FROM new_survey_id
 UNION ALL
 SELECT 
   OTK_NewNotes( sid , 'ran out of time') 
-FROM new_survey;
+FROM new_survey_id;
 ```
 
 The above ensure that the survey_id returned from OTK_NewBlockfaceSurvey is the one used for all the trees and the notes that are inserted afterwards
-

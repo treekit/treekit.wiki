@@ -52,6 +52,10 @@ SELECT OTK_NewTree( 1, 20, 50.3, true, 'ACER - MAPLE', '123', 6, 1, 'front', 'GI
 SELECT OTK_NewTree( 1, 22, 40, false, 'TSUGA - HEMLOCK', '145', 2, 1, 'front', 'CANADENSIS', 1, 'dead', 'Test St', 1, 2);
 ```
 
+##### Variation
+
+You can also send the OTK_NewTree function a 16th variable, ```end_d NUMERIC``` if you want to write and end distance for the block
+
 ### Create new Notes
 
 ##### Pattern

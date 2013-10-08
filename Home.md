@@ -1,1 +1,22 @@
-Welcome to the treekit wiki!
+[The TreeKIT project](http://treekit.org/) helps city dwellers measure, map, and manage street trees. 
+
+### Ideas for future features
+
+**Not currently able to track offset trees.**
+Add an optional “offset tree” checkbox, which reveals a distance field. Or make this optional for an entire block.
+
+**Add user accounts and recognition features**
+TreeKIT can assign people to teams ahead of time, or people can add multiple members to their team on the app. Then, users can get feedback, e.g. “your first oak tree!”, “Liz mapped 200 trees in April”, etc. Badges?
+
+**Add feedback at the end of each block**
+“12 trees mapped!”
+
+**Power user view**
+Re-populate a block of trees from the database, for data correction/editing. Re-submit with comments/mark previous survey as superseded.
+
+**Log user agent.**
+
+**Ideas for scaling** Human side, tech side. 
+* could set up neighborhood URLs
+* distributing address validation?
+* bring the tech team to EcoHack Nov 8-9. Have clearly defined initial tasks that people can do up on Github. With good instructions to configure the app locally for testing.

@@ -1,0 +1,73 @@
+'''sql
+CREATE OR REPLACE FUNCTION OTK_NewBlockfaceSurvey(blockface_id INTEGER, who TEXT, hastrees BOOLEAN, direction INT, date_collected TIMESTAMP)
+	RETURNS INTEGER
+	AS $$
+	DECLARE
+	  sql TEXT;
+	  ret INTEGER;
+	BEGIN
+	sql := 'INSERT INTO blockface_survey_live(blockface_id, who, hastrees, direction, date_collected) VALUES ($1, $2, $3, $4, $5) RETURNING survey_id';
+    RAISE DEBUG '%', sql;
+  	EXECUTE sql USING blockface_id, who, hastrees, direction, date_collected INTO ret;
+  	RETURN ret;
+END;
+$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
+GRANT EXECUTE ON FUNCTION OTK_NewBlockfaceSurvey(INTEGER, TEXT, BOOLEAN, INT, TIMESTAMP) TO publicuser;
+'''
+
+--SELECT OTK_NewBlockfaceSurvey( 136, 'Aaron', TRUE, -1, '2013-07-26T17:41:24.781Z'::timestamp)
+
+
+'''sql
+CREATE OR REPLACE FUNCTION OTK_NewTree(survey_id INT, circ NUMERIC, dist NUMERIC, fastigiate BOOLEAN, genus TEXT, housenum TEXT, length NUMERIC, orderonstreet INTEGER, tposition TEXT, species TEXT, speciesconfirmed INTEGER, status TEXT, street TEXT, treenum INTEGER, width NUMERIC)
+	RETURNS INTEGER
+	AS $$
+	DECLARE
+	  sql TEXT;
+	  ret INTEGER;
+	BEGIN
+	sql := 'INSERT INTO trees_live(survey_id, circ, dist, fastigiate, genus, housenum, length, orderonstreet, position, species, speciesconfirmed, status, street, treenum, width) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING cartodb_id';
+    RAISE DEBUG '%', sql;
+  	EXECUTE sql USING survey_id, circ, dist, fastigiate, genus, housenum, length, orderonstreet, tposition, species, speciesconfirmed, status, street, treenum, width INTO ret;
+  	RETURN ret;
+END;
+$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
+GRANT EXECUTE ON FUNCTION OTK_NewTree(INT, NUMERIC, NUMERIC, BOOLEAN, TEXT, TEXT, NUMERIC, INT, TEXT, TEXT, INT, TEXT, TEXT, INT, NUMERIC) TO publicuser;
+'''
+
+'''sql
+CREATE OR REPLACE FUNCTION OTK_NewTree(survey_id INT, circ NUMERIC, dist NUMERIC, fastigiate BOOLEAN, genus TEXT, housenum TEXT, length NUMERIC, orderonstreet INTEGER, tposition TEXT, species TEXT, speciesconfirmed INTEGER, status TEXT, street TEXT, treenum INTEGER, width NUMERIC, end_d NUMERIC)
+	RETURNS INTEGER
+	AS $$
+	DECLARE
+	  sql TEXT;
+	  ret INTEGER;
+	BEGIN
+	sql := 'INSERT INTO trees_live(survey_id, circ, dist, fastigiate, genus, housenum, length, orderonstreet, position, species, speciesconfirmed, status, street, treenum, width, end_d) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING cartodb_id';
+    RAISE DEBUG '%', sql;
+  	EXECUTE sql USING survey_id, circ, dist, fastigiate, genus, housenum, length, orderonstreet, tposition, species, speciesconfirmed, status, street, treenum, width, end_d INTO ret;
+  	RETURN ret;
+END;
+$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
+GRANT EXECUTE ON FUNCTION OTK_NewTree(INT, NUMERIC, NUMERIC, BOOLEAN, TEXT, TEXT, NUMERIC, INT, TEXT, TEXT, INT, TEXT, TEXT, INT, NUMERIC, NUMERIC) TO publicuser;
+'''
+
+-- SELECT OTK_NewTree(0, 20, 50.3, true, 'ACER - MAPLE', '123', 6, 1, 'front', 'GINNALA', 1, 'alive', 'Test St.', 1, 3);
+
+
+'''sql
+CREATE OR REPLACE FUNCTION OTK_NewNotes(survey_id INT, notes TEXT, quitreason TEXT)
+	RETURNS INTEGER
+	AS $$
+	DECLARE
+	  sql TEXT;
+	  ret INTEGER;
+	BEGIN
+	sql := 'INSERT INTO blockface_notes_live(survey_id, notes, quitreason) VALUES ($1, $2, $3) RETURNING cartodb_id';
+    RAISE DEBUG '%', sql;
+  	EXECUTE sql USING survey_id, notes, quitreason INTO ret;
+  	RETURN ret;
+END;
+$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
+GRANT EXECUTE ON FUNCTION OTK_NewNotes(INT, TEXT, TEXT) TO publicuser;
+'''

@@ -79,6 +79,7 @@ CREATE OR REPLACE FUNCTION OTK_FlagSurvey(survey_id INT)
 	AS $$
 	DECLARE
 	  sql TEXT;
+	  ret INTEGER;
 	BEGIN
 	sql := 'INSERT INTO flagged_survey_live(survey_id, flagged) VALUES ($1, TRUE) RETURNING cartodb_id';
     RAISE DEBUG '%', sql;

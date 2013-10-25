@@ -71,3 +71,20 @@ END;
 $$ LANGUAGE 'plpgsql' SECURITY DEFINER;
 GRANT EXECUTE ON FUNCTION OTK_NewNotes(INT, TEXT, TEXT) TO publicuser;
 ```
+
+```sql
+
+CREATE OR REPLACE FUNCTION OTK_FlagSurvey(survey_id INT)
+	RETURNS INTEGER
+	AS $$
+	DECLARE
+	  sql TEXT;
+	BEGIN
+	sql := 'INSERT INTO flagged_survey_live(survey_id, flagged) VALUES ($1, TRUE) RETURNING cartodb_id';
+    RAISE DEBUG '%', sql;
+  	EXECUTE sql USING survey_id INTO ret;
+  	RETURN ret;
+END;
+$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
+GRANT EXECUTE ON FUNCTION OTK_FlagSurvey(INT) TO publicuser;
+```

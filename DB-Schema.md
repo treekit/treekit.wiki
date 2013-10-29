@@ -77,29 +77,17 @@ CREATE TABLE trees_live (survey_id INTEGER, housenum TEXT, orderonstreet INT, di
 CREATE TABLE blockface_notes_live (survey_id INT, notes TEXT, date_collected DATE)
 ```
 
-## Old schema proposal
 
-### Table: blockface
+### Table: flagged_survey
 
 | column | type |
 |--------------|-----------|
-| blockface_id | UUID |
-| who | TEXT |
-| workshop | TEXT |
-| the_geom | LINESTRING |
-| onstreet | TEXT |
-| hastrees | INT |
-| side | TEXT |
-| startx | NUMERIC |
-| starty | NUMERIC |
-| startxstreet | TEXT |
-| endx | NUMERIC |
-| endy | NUMERIC |
-| endxstreet | TEXT |
-| date_collected | DATE |
+| survey_id | foreign key |
+| notes | TEXT |
+| flagged | BOOLEAN |
 
-* blockface_id is currently INT I need to see if a real UUID would cause any problems for existing things
+##### SQL
 
-* LINESTRINGS are pending Liz's work
-
-* hastrees is boolean 0/1
+```sql
+CREATE TABLE flagged_survey_live (survey_id INT, notes TEXT, flagged BOOLEAN)
+```

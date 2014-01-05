@@ -1,5 +1,3 @@
-# Adding new edges to blockface_live
-
 This describes the few steps that should be taken when updating the blockface_live table. We could streamline this a bit in the future, but for now it works.
 
 ### Step 1: Create a backup

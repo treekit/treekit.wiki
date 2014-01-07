@@ -13,13 +13,14 @@ SELECT OTK_NewBlockfaceSurvey(
     who, 
     hastrees, 
     direction, 
+    side,
     date_collected);
 ```
 
 ##### Example
 
 ```sql
-SELECT OTK_NewBlockfaceSurvey( 136, 'Aaron'::text, TRUE, -1, '2013-07-26T17:41:24.781Z'::timestamp);
+SELECT OTK_NewBlockfaceSurvey( 136, 'Aaron'::text, TRUE, -1, 'left', '2013-07-26T17:41:24.781Z'::timestamp);
 ```
 
 ### Create new Tree

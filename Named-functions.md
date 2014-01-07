@@ -1,18 +1,18 @@
 ```sql
-CREATE OR REPLACE FUNCTION OTK_NewBlockfaceSurvey(blockface_id INTEGER, who TEXT, hastrees BOOLEAN, direction INT, date_collected TIMESTAMP)
+CREATE OR REPLACE FUNCTION OTK_NewBlockfaceSurvey(blockface_id INTEGER, who TEXT, hastrees BOOLEAN, direction INT, side TEXT, date_collected TIMESTAMP)
 	RETURNS INTEGER
 	AS $$
 	DECLARE
 	  sql TEXT;
 	  ret INTEGER;
 	BEGIN
-	sql := 'INSERT INTO blockface_survey_live(blockface_id, who, hastrees, direction, date_collected) VALUES ($1, $2, $3, $4, $5) RETURNING survey_id';
+	sql := 'INSERT INTO blockface_survey_live(blockface_id, who, hastrees, direction, side, date_collected) VALUES ($1, $2, $3, $4, $5, $6) RETURNING survey_id';
     RAISE DEBUG '%', sql;
-  	EXECUTE sql USING blockface_id, who, hastrees, direction, date_collected INTO ret;
+  	EXECUTE sql USING blockface_id, who, hastrees, direction, side, date_collected INTO ret;
   	RETURN ret;
 END;
 $$ LANGUAGE 'plpgsql' SECURITY DEFINER;
-GRANT EXECUTE ON FUNCTION OTK_NewBlockfaceSurvey(INTEGER, TEXT, BOOLEAN, INT, TIMESTAMP) TO publicuser;
+GRANT EXECUTE ON FUNCTION OTK_NewBlockfaceSurvey(INTEGER, TEXT, BOOLEAN, INT, TEXT, TIMESTAMP) TO publicuser;
 ```
 
 --SELECT OTK_NewBlockfaceSurvey( 136, 'Aaron', TRUE, -1, '2013-07-26T17:41:24.781Z'::timestamp)

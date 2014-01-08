@@ -23,6 +23,7 @@ CREATE TABLE blockface_live (blockface_id SERIAL UNIQUE)
 | who | TEXT |
 | hastrees | BOOLEAN |
 | direction | INT |
+| side | TEXT |
 | date_collected | DATE |
 
  * currently we are thinking direction will be 1 for starting at first node in linestring, -1 for walks that start at the last node in the linestring
@@ -30,7 +31,7 @@ CREATE TABLE blockface_live (blockface_id SERIAL UNIQUE)
 ##### SQL
 
 ```sql
-CREATE TABLE blockface_survey_live (survey_id SERIAL UNIQUE, blockface_id INTEGER, who TEXT, hastrees INT, direction INT, date_collected DATE)
+CREATE TABLE blockface_survey_live (survey_id SERIAL UNIQUE, blockface_id INTEGER, who TEXT, hastrees INT, direction INT, side TEXT, date_collected DATE)
 ```
 
 ### Table: trees

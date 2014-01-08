@@ -11,8 +11,7 @@ CREATE OR REPLACE FUNCTION OTK_NewBlockfaceSurvey(blockface_id INTEGER, who TEXT
   	EXECUTE sql USING blockface_id, who, hastrees, direction, side, date_collected INTO ret;
   	RETURN ret;
 END;
-$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
-GRANT EXECUTE ON FUNCTION OTK_NewBlockfaceSurvey(INTEGER, TEXT, BOOLEAN, INT, TEXT, TIMESTAMP) TO publicuser;
+$$ LANGUAGE 'plpgsql';
 ```
 
 --SELECT OTK_NewBlockfaceSurvey( 136, 'Aaron', TRUE, -1, '2013-07-26T17:41:24.781Z'::timestamp)
@@ -31,8 +30,7 @@ CREATE OR REPLACE FUNCTION OTK_NewTree(survey_id INT, circ NUMERIC, dist NUMERIC
   	EXECUTE sql USING survey_id, circ, dist, fastigiate, genus, housenum, length, orderonstreet, tposition, species, speciesconfirmed, status, street, treenum, width INTO ret;
   	RETURN ret;
 END;
-$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
-GRANT EXECUTE ON FUNCTION OTK_NewTree(INT, NUMERIC, NUMERIC, BOOLEAN, TEXT, TEXT, NUMERIC, INT, TEXT, TEXT, INT, TEXT, TEXT, INT, NUMERIC) TO publicuser;
+$$ LANGUAGE 'plpgsql';
 ```
 
 ```sql
@@ -48,8 +46,7 @@ CREATE OR REPLACE FUNCTION OTK_NewTree(survey_id INT, circ NUMERIC, dist NUMERIC
   	EXECUTE sql USING survey_id, circ, dist, fastigiate, genus, housenum, length, orderonstreet, tposition, species, speciesconfirmed, status, street, treenum, width, end_d INTO ret;
   	RETURN ret;
 END;
-$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
-GRANT EXECUTE ON FUNCTION OTK_NewTree(INT, NUMERIC, NUMERIC, BOOLEAN, TEXT, TEXT, NUMERIC, INT, TEXT, TEXT, INT, TEXT, TEXT, INT, NUMERIC, NUMERIC) TO publicuser;
+$$ LANGUAGE 'plpgsql';
 ```
 
 -- SELECT OTK_NewTree(0, 20, 50.3, true, 'ACER - MAPLE', '123', 6, 1, 'front', 'GINNALA', 1, 'alive', 'Test St.', 1, 3);
@@ -68,8 +65,7 @@ CREATE OR REPLACE FUNCTION OTK_NewNotes(survey_id INT, notes TEXT, quitreason TE
   	EXECUTE sql USING survey_id, notes, quitreason INTO ret;
   	RETURN ret;
 END;
-$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
-GRANT EXECUTE ON FUNCTION OTK_NewNotes(INT, TEXT, TEXT) TO publicuser;
+$$ LANGUAGE 'plpgsql';
 ```
 
 ```sql
@@ -86,6 +82,5 @@ CREATE OR REPLACE FUNCTION OTK_FlagSurvey(survey_id INT)
   	EXECUTE sql USING survey_id INTO ret;
   	RETURN ret;
 END;
-$$ LANGUAGE 'plpgsql' SECURITY DEFINER;
-GRANT EXECUTE ON FUNCTION OTK_FlagSurvey(INT) TO publicuser;
+$$ LANGUAGE 'plpgsql';
 ```

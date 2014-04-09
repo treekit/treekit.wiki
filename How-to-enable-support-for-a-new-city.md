@@ -13,6 +13,8 @@ A new row should be added to the table `survey_areas` with the information for t
   * `area_prefix` - if not void, will be appended to the `species_list_live`. For example, if `area_prefix=hk` the app will load `hk_species_list_live` table instead of `species_list_live`
   * `zoom` - will be used to set the bounding box of the map
 
+![Creating new areas](https://cloud.githubusercontent.com/assets/583546/2654560/466f134e-bfd5-11e3-83fd-2e3658753d5a.gif)
+
 ### Step 2: config a new URL for users (optional, but handy)
 
 In order to start mapping, tell people to visit `urlparam` URL (ie: `app.treekit.org?loc=cty`) with their phones.

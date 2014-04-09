@@ -1,4 +1,4 @@
-> **For this to work, PullRequest [#41](https://github.com/openplans/treekit/pull/41) needs to be integrated first.**
+> **For this to work, PullRequest [#41](https://github.com/openplans/treekit/pull/41) needs to be integrated into master and app.treekit.org shall be configured as a CNAME entry, not as a redirection to openplans.github.io/treekit**
 
 This describes the steps to be taken in order to add a new city to the app. 
 

@@ -1,3 +1,10 @@
+* [Table: blockface](DB-Schema#table-blockface)
+* [Table: survey_areas](DB-Schema#table-survey_areas)
+* [Table: blockface_survey](DB-Schema#table-blockface_survey)
+* [Table: trees](DB-Schema#table-trees)
+* [Table: blockface_notes](DB-Schema#table-blockface_notes)
+* [Table: flagged_survey](DB-Schema#table-flagged_survey)
+
 ### Table: blockface
 
 | column | type |
@@ -10,6 +17,22 @@
 
 ```sql
 CREATE TABLE blockface_live (blockface_id SERIAL UNIQUE)
+```
+
+* the_geom and created_at are CartoDB defaults added by the system to any new table
+
+### Table: survey_areas
+
+| column | type |
+|--------------|-----------|
+| area_prefix | TEXT |
+| the_geom | POINT |
+| zoom | INT |
+
+##### SQL
+
+```sql
+CREATE TABLE survey_areas (area_prefix TEXT, zoom INTEGER)
 ```
 
 * the_geom and created_at are CartoDB defaults added by the system to any new table

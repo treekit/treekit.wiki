@@ -186,35 +186,11 @@ SELECT
 FROM layed y
 ```
 
-Treekit Survey Blocks
+## Treekit Survey Blocks
 
-Live: https://treekit.cartodb.com/tables/treekit_survey_blocks/
+SQL String: [click here](Export-SQL:-TreeKit-Survey-Block)
 
-```sql
-SELECT 
-  b.the_geom, 
-  b.the_geom_webmercator, 
-  b.blockface_id,
-  s.survey_id,
-  sum(treenum) numtrees,
-  count(*) numbeds,
-  sum(case when status = 'dead' then 1 else 0 end) dead,
-  sum(case when status = 'stump' then 1 else 0 end) stump,
-  sum(case when status = 'none' then 1 else 0 end) empty,
-  sum(length + dist + end_d) as sumlength,
-  st_length(b.the_geom::geography) * 3.28084 linelength,
-  CASE WHEN st_length(b.the_geom::geography) * 3.28084 > sum(length) + sum(dist) + sum(end_d) THEN 'less' ELSE 'greater' END diffstatus
-FROM 
-    blockface_old b, 
-    blockface_survey_live s,
-    trees_live t
-WHERE 
-    t.survey_id = s.survey_id AND 
-    b.blockface_id = s.blockface_id 
-group by 
-    s.survey_id, b.the_geom, b.the_geom_webmercator, b.blockface_id
-ORDER BY b.blockface_id DESC, s.survey_id
-```
+Shapefile export: [http://goo.gl/YSqz8t](http://goo.gl/YSqz8t)
 
 BONUS All Surveys Map 
 

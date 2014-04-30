@@ -5,7 +5,7 @@ SQL String: [click here](Export-SQL:-TreeKit-Treebeds)
 Shapefile export: [http://goo.gl/93l8fB](http://goo.gl/93l8fB)
 
 
-Treekit Trees
+## Treekit Trees
 
 SQL String: [click here](Export-SQL:-TreeKit-Trees)
 

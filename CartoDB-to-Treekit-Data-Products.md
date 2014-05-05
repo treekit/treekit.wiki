@@ -13,6 +13,6 @@ Shapefile export: [http://goo.gl/dj5hzz](http://goo.gl/dj5hzz)
 
 ## Treekit Survey Blocks
 
-SQL String: [click here](Export-SQL:-TreeKit-Survey-Block)
+SQL String: [[click here|Export-SQL:-TreeKit-Survey-Block]]
 
 Shapefile export: [http://goo.gl/YSqz8t](http://goo.gl/YSqz8t)

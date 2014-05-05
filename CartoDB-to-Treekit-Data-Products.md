@@ -7,7 +7,7 @@ Shapefile export: [http://goo.gl/93l8fB](http://goo.gl/93l8fB)
 
 ## Treekit Trees
 
-SQL String: [click here](Export-SQL:-TreeKit-Trees)
+SQL String: [[click here|Export-SQL:-TreeKit-Trees]]
 
 Shapefile export: [http://goo.gl/dj5hzz](http://goo.gl/dj5hzz)
 

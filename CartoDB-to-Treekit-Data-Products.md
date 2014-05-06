@@ -9,10 +9,10 @@ Shapefile export: [http://goo.gl/93l8fB](http://goo.gl/93l8fB)
 
 SQL String: [[click here|Export-SQL:-TreeKit-Trees]]
 
-Shapefile export: [http://goo.gl/dj5hzz](http://goo.gl/dj5hzz)
+Shapefile export: [http://goo.gl/D7JEus](http://goo.gl/D7JEus)
 
 ## Treekit Survey Blocks
 
 SQL String: [[click here|Export-SQL:-TreeKit-Survey-Block]]
 
-Shapefile export: [http://goo.gl/YSqz8t](http://goo.gl/YSqz8t)
+Shapefile export: [http://goo.gl/JWbGk6](http://goo.gl/JWbGk6)

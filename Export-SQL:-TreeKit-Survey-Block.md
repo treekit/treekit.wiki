@@ -1,7 +1,6 @@
 ```sql
 SELECT 
 	b.the_geom, 
-        s.survey_id::int AS survey_id,
 	b.blockface_id::int AS blockid, 
 	sum(treenum)::int AS numtrees,
 	count(*) AS numbeds,

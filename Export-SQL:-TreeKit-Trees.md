@@ -17,7 +17,7 @@ SELECT
 	unnest(species) AS species,
 	unnest(fastigiate)::int AS fastigiate,
 	unnest(speciesconfirmed) AS speciescon,
-	unnest(circ) AS circ,
+	round(unnest(circ)::numeric/pi(), 2) AS dbh,
     unnest(housenum) AS addressnum,
     unnest(street) AS streetname,
     unnest(tnum) AS treenum, 

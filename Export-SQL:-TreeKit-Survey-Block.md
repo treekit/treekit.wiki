@@ -1,6 +1,7 @@
 ```sql
 SELECT 
 	b.the_geom, 
+    s.survey_id::int AS survey_id,
 	b.blockface_id::int AS blockid, 
 	sum(treenum)::int AS numtrees,
 	count(*) AS numbeds,
@@ -19,6 +20,6 @@ FROM
 WHERE 
 	t.survey_id = s.survey_id AND b.blockface_id = s.blockface_id 
 GROUP BY 
-	s.survey_id, b.the_geom, b.the_geom_webmercator, b.blockface_id 
+	s.who, s.date_collected, s.survey_id, b.the_geom, b.the_geom_webmercator, b.blockface_id 
 ORDER BY b.blockface_id DESC, s.survey_id
 ```

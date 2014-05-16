@@ -1,6 +1,6 @@
 [The TreeKIT project](http://treekit.org/) helps city dwellers measure, map, and manage street trees. 
 
-Features under active consideration are listed in [Issues](https://github.com/openplans/treekit/issues).
+Features under consideration are listed in [Issues](https://github.com/openplans/treekit/issues).
 
 ### Ideas for future features
 

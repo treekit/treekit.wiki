@@ -1,3 +1,5 @@
+**NOTE**: named function code is now available in the code repository, see https://github.com/treekit/treekit/tree/master/backend
+
 ```sql
 CREATE OR REPLACE FUNCTION OTK_NewBlockfaceSurvey(blockface_id INTEGER, who TEXT, hastrees BOOLEAN, direction INT, side TEXT, date_collected TIMESTAMP)
 	RETURNS INTEGER
